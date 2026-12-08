@@ -1,0 +1,67 @@
+
+{% extends 'tracker/base.html' %}
+
+{% block title %}Calorie Tracker{% endblock %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h2 class="text-3xl font-bold">Daily Dashboard</h2>
+    <p class="text-slate-500 mt-2">Track your daily food intake.</p>
+</div>
+
+
+<div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+    <p class="text-slate-500">Total calories today</p>
+    <h3 class="text-4xl font-bold mt-2">
+        {{ total_calories }} kcal
+    </h3>
+</div>
+
+
+<div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+    <h3 class="text-xl font-semibold mb-4">Add food</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="space-y-4">
+            <div>
+                <label class="block mb-2 font-medium">Food name</label>
+                {{ form.food_name }}
+                {{ form.food_name.errors }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium">Calories</label>
+                {{ form.calories }}
+                {{ form.calories.errors }}
+            </div>
+        </div>
+
+        <button type="submit"
+            class="mt-5 bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Add food
+        </button>
+    </form>
+</div>
+
+
+<div class="bg-white rounded-xl shadow-sm p-6">
+    <h3 class="text-xl font-semibold mb-4">Today's food entries</h3>
+
+    {% if food_entries %}
+        {% for entry in food_entries %}
+            <div class="flex justify-between items-center border-b py-4">
+                <div>
+                    <p class="font-medium">{{ entry.food_name }}</p>
+                    <p class="text-sm text-slate-500">{{ entry.calories }} kcal</p>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-slate-500">No food entries added today.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
