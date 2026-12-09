@@ -7,16 +7,39 @@
 
 <div class="mb-8">
     <h2 class="text-3xl font-bold">Daily Dashboard</h2>
-    <p class="text-slate-500 mt-2">Track your daily food intake.</p>
+    <p class="text-slate-500 mt-2">
+        Track your daily food intake.
+    </p>
 </div>
+
 
 
 <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
-    <p class="text-slate-500">Total calories today</p>
-    <h3 class="text-4xl font-bold mt-2">
-        {{ total_calories }} kcal
-    </h3>
+    <div class="flex justify-between items-center">
+        <div>
+            <p class="text-slate-500">Total calories today</p>
+
+            <h3 class="text-4xl font-bold mt-2">
+                {{ total_calories }} kcal
+            </h3>
+        </div>
+
+        {% if food_entries %}
+            <form method="POST"
+                  onsubmit="return confirm('Are you sure you want to reset today’s food entries?');">
+                {% csrf_token %}
+
+                <button type="submit"
+                    name="action"
+                    value="reset"
+                    class="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600">
+                    Reset day
+                </button>
+            </form>
+        {% endif %}
+    </div>
 </div>
+
 
 
 <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
@@ -27,19 +50,27 @@
 
         <div class="space-y-4">
             <div>
-                <label class="block mb-2 font-medium">Food name</label>
+                <label class="block mb-2 font-medium">
+                    Food name
+                </label>
+
                 {{ form.food_name }}
                 {{ form.food_name.errors }}
             </div>
 
             <div>
-                <label class="block mb-2 font-medium">Calories</label>
+                <label class="block mb-2 font-medium">
+                    Calories
+                </label>
+
                 {{ form.calories }}
                 {{ form.calories.errors }}
             </div>
         </div>
 
-        <button type="submit" name="action" value="add"
+        <button type="submit"
+            name="action"
+            value="add"
             class="mt-5 bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700">
             Add food
         </button>
@@ -47,31 +78,54 @@
 </div>
 
 
+
 <div class="bg-white rounded-xl shadow-sm p-6">
-    <h3 class="text-xl font-semibold mb-4">Today's food entries</h3>
+    <h3 class="text-xl font-semibold mb-4">
+        Today's food entries
+    </h3>
 
     {% if food_entries %}
+
         {% for entry in food_entries %}
+
             <div class="flex justify-between items-center border-b py-4">
+
                 <div>
-                    <p class="font-medium">{{ entry.food_name }}</p>
-                    <p class="text-sm text-slate-500">{{ entry.calories }} kcal</p>
+                    <p class="font-medium">
+                        {{ entry.food_name }}
+                    </p>
+
+                    <p class="text-sm text-slate-500">
+                        {{ entry.calories }} kcal
+                    </p>
                 </div>
 
-                
+              
                 <form method="POST">
                     {% csrf_token %}
-                    <input type="hidden" name="entry_id" value="{{ entry.id }}">
 
-                    <button type="submit" name="action" value="delete"
+                    <input type="hidden"
+                        name="entry_id"
+                        value="{{ entry.id }}">
+
+                    <button type="submit"
+                        name="action"
+                        value="delete"
                         class="text-red-600 hover:text-red-800 font-medium">
                         Delete
                     </button>
                 </form>
+
             </div>
+
         {% endfor %}
+
     {% else %}
-        <p class="text-slate-500">No food entries added today.</p>
+
+        <p class="text-slate-500">
+            No food entries added today.
+        </p>
+
     {% endif %}
 </div>
 
